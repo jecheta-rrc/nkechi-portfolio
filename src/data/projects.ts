@@ -42,6 +42,48 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Event Management Platform",
+    description:
+      "A full-stack team application for browsing events, managing event services, and collecting RSVPs.",
+    longDescription:
+      "I built and integrated features across the React frontend, Express API, and Prisma data layer as part of Team Ace Stack. I helped integrate Clerk authentication across the frontend and backend, connect the services interface to protected endpoints, and debug issues across the stack. One fix corrected how the frontend mapped the API response so newly created services appeared in the list.",
+    tech: ["React", "Express", "PostgreSQL", "Prisma", "Clerk"],
+    githubUrl: "https://github.com/Cusiokhale/Event-Management",
+    highlights: [
+      "Contributed to the React interface, Express API, and Prisma data layer.",
+      "Integrated authenticated requests and scoped service queries to the signed-in user.",
+      "Fixed the API-to-UI data mapping so newly added services appeared in the list.",
+    ],
+  },
+  {
+    title: "Cloud-Based Inventory System",
+    description:
+      "A serverless AWS application for viewing and managing inventory records.",
+    longDescription:
+      "I built an inventory app with a static frontend hosted on Amazon S3 and a REST API exposed through Amazon API Gateway. Five AWS Lambda functions handled inventory operations, with DynamoDB storing the records. I verified API requests in Postman and used GitHub Actions to automate deployments.",
+    tech: ["AWS Lambda", "API Gateway", "DynamoDB", "S3", "GitHub Actions"],
+    highlights: [
+      "Connected the S3-hosted interface to Lambda functions through API Gateway.",
+      "Designed the DynamoDB data model and tested the inventory endpoints with Postman.",
+      "Automated deployments with GitHub Actions.",
+    ],
+  },
+  {
+    title: "Backend Inventory & Orders API",
+    description:
+      "A TypeScript REST API for managing food inventory, categories, and suppliers, with scheduled low-stock checks.",
+    longDescription:
+      "I built an Express API with endpoints for food items, categories, and suppliers. Categories and suppliers were stored in Firestore, while food items used an in-memory store for the course milestone. I used Firebase ID tokens to authenticate requests, restricted write operations to administrators, and scheduled low-stock checks with node-cron.",
+    tech: ["Node.js", "Express", "TypeScript", "Firebase", "Firestore", "Swagger", "Jest", "Supertest", "node-cron"],
+    githubUrl: "https://github.com/jecheta-rrc/Backend-Project",
+    highlights: [
+      "Implemented Firestore-backed create, read, update, and delete operations for categories and suppliers.",
+      "Protected write routes with Firebase authentication and role-based authorization.",
+      "Scheduled a background job to identify inventory below its configured stock threshold.",
+      "Documented endpoints with Swagger/OpenAPI and tested routes and job behavior with Jest and Supertest.",
+    ],
+  },
+  {
     title: "ShelfSignal",
     description:
       "A demand forecasting and reorder planning prototype for independent retailers.",
@@ -95,48 +137,6 @@ export const projects: Project[] = [
       "Generated a plain-language patient summary and a separate clinician brief from the same discharge document.",
       "Flagged unsupported claims so reviewers could check the summary against the original document.",
       "Collaborated to build and present a working prototype in one day using synthetic data.",
-    ],
-  },
-  {
-    title: "Event Management Platform",
-    description:
-      "A full-stack team application for browsing events, managing event services, and collecting RSVPs.",
-    longDescription:
-      "I built and integrated features across the React frontend, Express API, and Prisma data layer as part of Team Ace Stack. I helped integrate Clerk authentication across the frontend and backend, connect the services interface to protected endpoints, and debug issues across the stack. One fix corrected how the frontend mapped the API response so newly created services appeared in the list.",
-    tech: ["React", "Express", "PostgreSQL", "Prisma", "Clerk"],
-    githubUrl: "https://github.com/Cusiokhale/Event-Management",
-    highlights: [
-      "Contributed to the React interface, Express API, and Prisma data layer.",
-      "Integrated authenticated requests and scoped service queries to the signed-in user.",
-      "Fixed the API-to-UI data mapping so newly added services appeared in the list.",
-    ],
-  },
-  {
-    title: "Cloud-Based Inventory System",
-    description:
-      "A serverless AWS application for viewing and managing inventory records.",
-    longDescription:
-      "I built an inventory app with a static frontend hosted on Amazon S3 and a REST API exposed through Amazon API Gateway. Five AWS Lambda functions handled inventory operations, with DynamoDB storing the records. I verified API requests in Postman and used GitHub Actions to automate deployments.",
-    tech: ["AWS Lambda", "API Gateway", "DynamoDB", "S3", "GitHub Actions"],
-    highlights: [
-      "Connected the S3-hosted interface to Lambda functions through API Gateway.",
-      "Designed the DynamoDB data model and tested the inventory endpoints with Postman.",
-      "Automated deployments with GitHub Actions.",
-    ],
-  },
-  {
-    title: "Backend Inventory & Orders API",
-    description:
-      "A TypeScript REST API for managing food inventory, categories, and suppliers, with scheduled low-stock checks.",
-    longDescription:
-      "I built an Express API with endpoints for food items, categories, and suppliers. Categories and suppliers were stored in Firestore, while food items used an in-memory store for the course milestone. I used Firebase ID tokens to authenticate requests, restricted write operations to administrators, and scheduled low-stock checks with node-cron.",
-    tech: ["Node.js", "Express", "TypeScript", "Firebase", "Firestore", "Swagger", "Jest", "Supertest", "node-cron"],
-    githubUrl: "https://github.com/jecheta-rrc/Backend-Project",
-    highlights: [
-      "Implemented Firestore-backed create, read, update, and delete operations for categories and suppliers.",
-      "Protected write routes with Firebase authentication and role-based authorization.",
-      "Scheduled a background job to identify inventory below its configured stock threshold.",
-      "Documented endpoints with Swagger/OpenAPI and tested routes and job behavior with Jest and Supertest.",
     ],
   },
   {

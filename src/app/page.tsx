@@ -101,9 +101,15 @@ export default function Home() {
               Community Involvement
             </h2>
             <div className="w-16 h-1 bg-yellow-400 mt-4 mb-10 rounded-full" />
-            <div className="p-6 rounded-2xl border border-neutral-800">
-              <h3 className="text-xl font-semibold">Harvest Manitoba</h3>
-              <p className="mt-2 text-neutral-400">Volunteer</p>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-neutral-800 p-6">
+                <h3 className="text-xl font-semibold">DevFest Winnipeg</h3>
+                <p className="mt-2 text-neutral-400">Event volunteer · 2026</p>
+              </div>
+              <div className="rounded-2xl border border-neutral-800 p-6">
+                <h3 className="text-xl font-semibold">Harvest Manitoba</h3>
+                <p className="mt-2 text-neutral-400">Volunteer</p>
+              </div>
             </div>
           </div>
         </section>
