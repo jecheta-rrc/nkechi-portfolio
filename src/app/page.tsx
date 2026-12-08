@@ -14,7 +14,7 @@ export default function Home() {
 
         {/* HERO */}
         <Hero />
-        <section id="experience" className="px-6 py-16">
+        <section id="experience" className="scroll-mt-28 px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <h2 className="text-4xl font-bold tracking-tight">Professional Experience</h2>
             <div className="mt-4 mb-8 h-1 w-16 rounded-full bg-yellow-400" />
@@ -59,9 +59,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="px-6 py-12">
+        <section id="skills" className="scroll-mt-28 px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <h2 className="text-3xl font-bold">Technical Expertise</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Technical Expertise</h2>
+            <div className="mt-4 h-1 w-16 rounded-full bg-yellow-400" />
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
   [
@@ -147,10 +148,26 @@ export default function Home() {
 ].map(([title, skills]) => (
                 <div key={title} className="rounded-2xl border border-neutral-800 p-5">
                   <h3 className="font-semibold text-yellow-300">{title}</h3>
-                  <p className="mt-2 text-neutral-300">{skills}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">{skills.split(", ").map((skill) => <li key={skill} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-neutral-300">{skill}</li>)}</ul>
                 </div>
               ))}
             </div>
+            <h3 className="mt-10 text-xl font-semibold">Additional Technical Capabilities</h3>
+            <p className="mt-2 text-sm text-neutral-400">Additional technologies and engineering practices across professional development and technical experience.</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Cloud Platforms", "Microsoft Azure, Google Cloud Platform"],
+                ["Distributed Architecture", "Microservices, distributed systems, event-driven architecture, idempotent processing"],
+                ["Reliability & Operations", "Application monitoring, observability, production incident management, on-call support, SLAs, data reconciliation"],
+                ["Product Engineering", "Requirements analysis, technical specifications, stakeholder collaboration"]
+              ].map(([title, skills]) => (
+                <div key={title} className="rounded-2xl border border-neutral-800 p-5">
+                  <h4 className="font-semibold text-yellow-300">{title}</h4>
+                  <ul className="mt-3 flex flex-wrap gap-2">{skills.split(", ").map((skill) => <li key={skill} className="rounded-full border border-white/10 px-3 py-1 text-sm text-neutral-300">{skill}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            <a href="#projects" className="mt-8 inline-block text-yellow-300 hover:underline">Explore engineering projects</a>
           </div>
         </section>
         {/* PROJECTS */}
