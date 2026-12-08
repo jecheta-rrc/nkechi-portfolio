@@ -64,13 +64,87 @@ export default function Home() {
             <h2 className="text-3xl font-bold">Technical Expertise</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ["Frontend", "React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, DaisyUI"],
-                ["Backend & APIs", "Node.js, Express, Python, REST APIs"],
-                ["Data", "PostgreSQL, MySQL, Prisma, SQL, DynamoDB, Firebase, Supabase"],
-                ["Cloud & Delivery", "AWS, Lambda, API Gateway, S3, EC2, SAM, Docker, Kubernetes, GitHub Actions, CI/CD, Vercel"],
-                ["Quality & Security", "Automated API testing, debugging, OWASP ZAP, Bandit, Dependency-Check, secure coding"],
-                ["AI & Automation", "OpenAI, n8n, AI agents, Microsoft Fabric, Power BI, PySpark"]
-              ].map(([title, skills]) => (
+  [
+    "Programming Languages",
+    "TypeScript, JavaScript, Python, SQL, T-SQL, HTML5, CSS3"
+  ],
+  [
+    "Frontend Engineering",
+    "React, Next.js, Vite, Tailwind CSS, DaisyUI, Material UI, responsive design"
+  ],
+  [
+    "Backend & APIs",
+    "Node.js, Express, REST APIs, CRUD, Joi, node-cron, middleware, centralized error handling"
+  ],
+  [
+    "Databases & Data Modelling",
+    "PostgreSQL, MySQL, MongoDB, DynamoDB, Firebase, Firestore, Supabase, Prisma ORM"
+  ],
+  [
+    "Identity & Access",
+    "Firebase Authentication, Firebase Admin SDK, Clerk, JWT, role-based access control, protected routes"
+  ],
+  [
+    "AWS Cloud",
+    "Lambda, API Gateway, S3, EC2, DynamoDB, AWS SAM, serverless architecture, API authorizers"
+  ],
+  [
+    "DevOps & Delivery",
+    "Docker, Kubernetes, GitHub Actions, CI/CD, Vercel, Git, infrastructure automation"
+  ],
+  [
+    "Software Testing",
+    "Jest, Supertest, Postman, automated API testing, integration testing, debugging, Arrange-Act-Assert"
+  ],
+  [
+    "Application Security",
+    "OWASP ZAP, OWASP Dependency-Check, Bandit, AppScan CodeSweep, Super Linter, vulnerability assessment"
+  ],
+  [
+    "AI & Automation",
+    "OpenAI, n8n, generative AI, LLM workflows, AI agents, chatbots, document summarization"
+  ],
+  [
+    "Machine Learning",
+    "scikit-learn, logistic regression, linear regression, moving averages, classification, forecasting, model evaluation"
+  ],
+  [
+    "Data Engineering & Analytics",
+    "Microsoft Fabric, OneLake, Data Factory, Lakehouse, Fabric Warehouse, PySpark, Power BI, Power Query, DAX"
+  ],
+  [
+    "Data Science Tools",
+    "Google Colab, Orange Data Mining, CSV processing, data validation"
+  ],
+  [
+    "Desktop Development",
+    "PySide6, PyInstaller, Inno Setup"
+  ],
+  [
+    "Software Design",
+    "Object-oriented programming, Observer pattern, Strategy pattern, modular architecture, serverless systems"
+  ],
+  [
+    "Systems & Infrastructure",
+    "Linux, Ubuntu, Windows, Nextcloud AIO, BorgBackup, S3 external storage, networking fundamentals"
+  ],
+  [
+    "Third-Party Integrations",
+    "Novu, Stripe, PayPal, Paystack, geolocation workflows"
+  ],
+  [
+    "Technical Documentation",
+    "Swagger, OpenAPI, TSDoc, Sphinx, developer setup guides, technical specifications"
+  ],
+  [
+    "Engineering Collaboration",
+    "GitHub, Jira, Confluence, Agile, Scrum, SDLC, code reviews, sprint planning, retrospectives"
+  ],
+  [
+    "Development Tools",
+    "Visual Studio Code, Git, GitHub, Postman"
+  ]
+].map(([title, skills]) => (
                 <div key={title} className="rounded-2xl border border-neutral-800 p-5">
                   <h3 className="font-semibold text-yellow-300">{title}</h3>
                   <p className="mt-2 text-neutral-300">{skills}</p>
