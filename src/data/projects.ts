@@ -15,9 +15,9 @@ export const projects: Project[] = [
   {
     title: "Emergency Management System",
     description:
-      "RRC Polytech industry project supporting emergency reporting, citizen check-in, and volunteer coordination for First Nations communities.",
+      "Client-facing emergency management application supporting emergency reporting, citizen check-in, and volunteer coordination for First Nations communities.",
     longDescription:
-      "As a primary developer on the MANFF project, I built and refined full-stack features for emergency reporting and volunteer onboarding. I fixed bugs, wrote and refactored TypeScript components, integrated and verified Novu email notifications, and added geolocation markers to the interactive map.\n\nI authored developer documentation for the full application, including TSDoc and setup instructions. I also facilitated team meetings and demonstrated the Citizens Check-In and Volunteer workflows to MANFF.",
+      "As a primary developer on the MANFF project, I built and refined full-stack features for emergency reporting and volunteer onboarding. I fixed bugs, wrote and refactored TypeScript components, integrated and verified Novu email notifications, and added geolocation markers to the interactive map.\n\nI authored developer documentation for the application, including TSDoc and setup instructions. I also facilitated team meetings and demonstrated the Citizens Check-In and Volunteer workflows to MANFF.",
     tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "DaisyUI", "Novu"],
     caseStudy: [
       {
@@ -48,7 +48,6 @@ export const projects: Project[] = [
     longDescription:
       "I built ShelfSignal to help retailers turn weekly sales and stock counts into an order they can review before buying. The app compares a moving average with linear regression on historical sales, then uses the selected model to estimate demand. Retailers can adjust stock on hand, incoming deliveries, and extra coverage before exporting a reorder list.",
     tech: ["JavaScript", "Linear regression", "CSV", "Vercel"],
-    liveUrl: "https://shelf-signal-zeta.vercel.app/",
     highlights: [
       "Flags products that may run out before the supplier can deliver.",
       "Calculates reorder quantities from demand, lead time, available stock, and incoming units.",
@@ -102,7 +101,7 @@ export const projects: Project[] = [
     description:
       "A full-stack team application for browsing events, managing event services, and collecting RSVPs.",
     longDescription:
-      "I built and integrated features across the React frontend, Express API, and Prisma data layer as part of Team Ace Stack. I helped integrate Clerk authentication across the frontend and backend, connect the services interface to protected endpoints, and debug issues across the stack. One fix corrected how the frontend mapped the API response so newly created services appeared in the list.",
+      "I built and integrated features across the React frontend, Express API, and Prisma data layer as part of Team Ace Stack. I contributed to integrating Clerk authentication across the frontend and backend, connect the services interface to protected endpoints, and debug issues across the stack. One fix corrected how the frontend mapped the API response so newly created services appeared in the list.",
     tech: ["React", "Express", "PostgreSQL", "Prisma", "Clerk"],
     githubUrl: "https://github.com/Cusiokhale/Event-Management",
     highlights: [
@@ -129,7 +128,7 @@ export const projects: Project[] = [
     description:
       "A TypeScript REST API for managing food inventory, categories, and suppliers, with scheduled low-stock checks.",
     longDescription:
-      "I built an Express API with endpoints for food items, categories, and suppliers. Categories and suppliers were stored in Firestore, while food items used an in-memory store for the course milestone. I used Firebase ID tokens to authenticate requests, restricted write operations to administrators, and scheduled low-stock checks with node-cron.",
+      "I built an Express API with endpoints for food items, categories, and suppliers. Categories and suppliers were stored in Firestore, while food items used an in-memory store for the project milestone. I used Firebase ID tokens to authenticate requests, restricted write operations to administrators, and scheduled low-stock checks with node-cron.",
     tech: ["Node.js", "Express", "TypeScript", "Firebase", "Firestore", "Swagger", "Jest", "Supertest", "node-cron"],
     githubUrl: "https://github.com/jecheta-rrc/Backend-Project",
     highlights: [
@@ -138,6 +137,13 @@ export const projects: Project[] = [
       "Scheduled a background job to identify inventory below its configured stock threshold.",
       "Documented endpoints with Swagger/OpenAPI and tested routes and job behavior with Jest and Supertest.",
     ],
+  },
+  {
+    title: "Secure Coding & Application Security",
+    description: "Application security assessments and vulnerability mitigation across software projects.",
+    longDescription: "I conducted vulnerability assessments using OWASP ZAP, Bandit, Dependency-Check and Super Linter, and documented mitigation strategies.",
+    tech: ["OWASP ZAP", "Bandit", "Dependency-Check", "Super Linter"],
+    highlights: ["Conducted application and dependency security assessments.", "Documented findings and mitigation strategies."],
   },
   {
     title: "Automated Teller System",
