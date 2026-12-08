@@ -52,12 +52,12 @@ export default function Home() {
             <h2 className="text-3xl font-bold">Technical Expertise</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ["Frontend", "React, Next.js, TypeScript, JavaScript"],
+                ["Frontend", "React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, DaisyUI"],
                 ["Backend & APIs", "Node.js, Express, Python, REST APIs"],
-                ["Data", "PostgreSQL, Prisma, SQL, DynamoDB, Firebase"],
-                ["Cloud & Delivery", "AWS, SAM, Docker, GitHub Actions, CI/CD"],
-                ["Quality & Security", "Automated testing, OWASP ZAP, secure coding"],
-                ["AI & Automation", "n8n, Microsoft Fabric, Power BI, PySpark"]
+                ["Data", "PostgreSQL, MySQL, Prisma, SQL, DynamoDB, Firebase, Supabase"],
+                ["Cloud & Delivery", "AWS, Lambda, API Gateway, S3, EC2, SAM, Docker, Kubernetes, GitHub Actions, CI/CD, Vercel"],
+                ["Quality & Security", "Automated API testing, debugging, OWASP ZAP, Bandit, Dependency-Check, secure coding"],
+                ["AI & Automation", "OpenAI, n8n, AI agents, Microsoft Fabric, Power BI, PySpark"]
               ].map(([title, skills]) => (
                 <div key={title} className="rounded-2xl border border-neutral-800 p-5">
                   <h3 className="font-semibold text-yellow-300">{title}</h3>
