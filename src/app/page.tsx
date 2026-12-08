@@ -86,8 +86,20 @@ export default function Home() {
     "Firebase Authentication, Firebase Admin SDK, Clerk, JWT, role-based access control, protected routes"
   ],
   [
-    "AWS Cloud",
-    "Lambda, API Gateway, S3, EC2, DynamoDB, AWS SAM, serverless architecture, API authorizers"
+    "Cloud Platforms",
+    "AWS, Lambda, API Gateway, S3, EC2, DynamoDB, AWS SAM, Microsoft Azure, Google Cloud Platform, serverless architecture, API authorizers"
+  ],
+  [
+    "Distributed Architecture",
+    "Microservices, distributed systems, event-driven architecture, idempotent processing, RabbitMQ, Redis"
+  ],
+  [
+    "Reliability & Operations",
+    "Application monitoring, observability, Prometheus, Grafana, production incident management, on-call support, SLAs, data reconciliation"
+  ],
+  [
+    "Product Engineering",
+    "Requirements analysis, technical specifications, stakeholder collaboration"
   ],
   [
     "DevOps & Delivery",
@@ -149,21 +161,6 @@ export default function Home() {
                 <div key={title} className="rounded-2xl border border-neutral-800 p-5">
                   <h3 className="font-semibold text-yellow-300">{title}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">{skills.split(", ").map((skill) => <li key={skill} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-neutral-300">{skill}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-            <h3 className="mt-10 text-xl font-semibold">Additional Technical Capabilities</h3>
-            <p className="mt-2 text-sm text-neutral-400">Additional technologies and engineering practices across professional development and technical experience.</p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                ["Cloud Platforms", "Microsoft Azure, Google Cloud Platform"],
-                ["Distributed Architecture", "Microservices, distributed systems, event-driven architecture, idempotent processing"],
-                ["Reliability & Operations", "Application monitoring, observability, production incident management, on-call support, SLAs, data reconciliation"],
-                ["Product Engineering", "Requirements analysis, technical specifications, stakeholder collaboration"]
-              ].map(([title, skills]) => (
-                <div key={title} className="rounded-2xl border border-neutral-800 p-5">
-                  <h4 className="font-semibold text-yellow-300">{title}</h4>
-                  <ul className="mt-3 flex flex-wrap gap-2">{skills.split(", ").map((skill) => <li key={skill} className="rounded-full border border-white/10 px-3 py-1 text-sm text-neutral-300">{skill}</li>)}</ul>
                 </div>
               ))}
             </div>
