@@ -15,6 +15,26 @@ export default function Home() {
         {/* HERO */}
         <Hero />
 
+        <section id="skills" className="px-6 py-12">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-3xl font-bold">Technical Expertise</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Frontend", "React, Next.js, TypeScript, JavaScript"],
+                ["Backend & APIs", "Node.js, Express, Python, REST APIs"],
+                ["Data", "PostgreSQL, Prisma, SQL, DynamoDB, Firebase"],
+                ["Cloud & Delivery", "AWS, SAM, Docker, GitHub Actions, CI/CD"],
+                ["Quality & Security", "Automated testing, OWASP ZAP, secure coding"],
+                ["AI & Automation", "n8n, Microsoft Fabric, Power BI, PySpark"]
+              ].map(([title, skills]) => (
+                <div key={title} className="rounded-2xl border border-neutral-800 p-5">
+                  <h3 className="font-semibold text-yellow-300">{title}</h3>
+                  <p className="mt-2 text-neutral-300">{skills}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
         {/* PROJECTS */}
         <Projects />
 
@@ -78,12 +98,7 @@ export default function Home() {
             <div className="w-16 h-1 bg-yellow-400 mt-4 mb-10 rounded-full" />
 
             <p className="text-neutral-400 text-lg leading-relaxed max-w-3xl">
-              I’m a Winnipeg-based software developer and a 2026 graduate of RRC Polytech’s
-              Application Development and Delivery program, where I earned a GPA of 4.13 out of 4.5.
-              I enjoy building and testing APIs
-              and tracing bugs across the front end and back end. During my industry project
-              with MANFF, I also facilitated team meetings and demonstrated key workflows to
-              the client. I’m open to relocation.
+              I develop full-stack software, integrate APIs and databases, troubleshoot application issues, and translate requirements into practical features. On the MANFF industry project, I contributed across the application, facilitated team meetings, documented developer workflows and demonstrated features directly to the client. I earned my Application Development and Delivery diploma at RRC Polytech in 2026 with a GPA of 4.13 out of 4.5. I’m open to relocation.
             </p>
 
             <p className="mt-4 text-neutral-400 text-lg leading-relaxed max-w-3xl">
@@ -104,6 +119,10 @@ export default function Home() {
             <div className="p-6 rounded-2xl border border-neutral-800">
               <h3 className="text-xl font-semibold">Harvest Manitoba</h3>
               <p className="mt-2 text-neutral-400">Volunteer</p>
+            </div>
+            <div className="mt-4 p-6 rounded-2xl border border-neutral-800">
+              <h3 className="text-xl font-semibold">DevFest Winnipeg · 2026</h3>
+              <p className="mt-2 text-neutral-400">Event volunteer and developer community participant</p>
             </div>
           </div>
         </section>
