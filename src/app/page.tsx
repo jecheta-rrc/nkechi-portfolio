@@ -43,7 +43,19 @@ export default function Home() {
               </article>
             </div>
             <h3 className="mt-8 text-xl font-semibold">Additional Professional Experience</h3>
-            <p className="mt-3 text-neutral-400">Business Operations &amp; Management — Chevajo Nig Ltd (2021–2024) · Creative Director — Acetop Events (2019–2024) · Administrative Support — PTDF (2018–2020)</p>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {[
+                ["Business Operations & Management", "Chevajo Nig Ltd", "Aug 2021 – Jan 2024"],
+                ["Creative Director", "Acetop Events", "Aug 2019 – Mar 2024"],
+                ["Administrative Support", "Petroleum Technology Development Fund (PTDF)", "2018 – 2020"]
+              ].map(([role, company, dates]) => (
+                <article key={company} className="rounded-2xl border border-neutral-800 p-6">
+                  <p className="text-sm font-medium text-yellow-300">{dates}</p>
+                  <h4 className="mt-2 text-lg font-semibold text-white">{role}</h4>
+                  <p className="mt-2 text-neutral-400">{company}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
