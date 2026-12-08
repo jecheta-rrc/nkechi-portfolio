@@ -14,6 +14,38 @@ export default function Home() {
 
         {/* HERO */}
         <Hero />
+        <section id="experience" className="px-6 py-16">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-4xl font-bold tracking-tight">Professional Experience</h2>
+            <div className="mt-4 mb-8 h-1 w-16 rounded-full bg-yellow-400" />
+            <div className="grid gap-6 md:grid-cols-2">
+              <article className="rounded-2xl border border-neutral-800 p-6">
+                <p className="text-sm text-yellow-300">Technology product engineering</p>
+                <h3 className="mt-2 text-2xl font-semibold">Software Developer</h3>
+                <p className="mt-1 text-neutral-300">WORKTHICS LLC</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-neutral-400">
+                  <li>Translate business requirements into technical specifications and application features.</li>
+                  <li>Contribute to application architecture, backend services, business logic and integrations.</li>
+                  <li>Refine AI-powered assessment workflows and collaborate on payment integration, testing and release preparation.</li>
+                  <li>Investigate defects and document technical requirements.</li>
+                </ul>
+              </article>
+              <article className="rounded-2xl border border-neutral-800 p-6">
+                <p className="text-sm text-yellow-300">May – August 2026</p>
+                <h3 className="mt-2 text-2xl font-semibold">Software Developer — Industry Project</h3>
+                <p className="mt-1 text-neutral-300">MANFF · RRC Polytechnic · Winnipeg</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-neutral-400">
+                  <li>Developed full-stack emergency management features with Next.js, TypeScript and PostgreSQL.</li>
+                  <li>Integrated Novu notifications, interactive geolocation markers and document upload workflows.</li>
+                  <li>Resolved defects, refactored components and authored developer documentation.</li>
+                  <li>Facilitated Agile meetings and presented workflows directly to the client.</li>
+                </ul>
+              </article>
+            </div>
+            <h3 className="mt-8 text-xl font-semibold">Additional Professional Experience</h3>
+            <p className="mt-3 text-neutral-400">Business Operations &amp; Management — Chevajo Nig Ltd (2021–2024) · Creative Director — Acetop Events (2019–2024) · Administrative Support — PTDF (2018–2020)</p>
+          </div>
+        </section>
 
         <section id="skills" className="px-6 py-12">
           <div className="mx-auto max-w-6xl">
