@@ -1,7 +1,7 @@
 import { projects } from "@/data/projects";
 
 export default function Hero() {
-  const featuredProject = projects[0];
+  const featuredProjects = projects.filter((project) => ["PayGrid — Distributed Payment Engineering Sandbox", "Emergency Management System", "Cloud-Based Inventory System"].includes(project.title));
 
   return (
     <section id="home" className="relative overflow-hidden px-6 pb-16 pt-32 sm:pt-40 lg:pb-24 lg:pt-44">
@@ -17,7 +17,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-neutral-300">
-            I design, develop and deliver software solutions across full-stack engineering, backend systems, cloud infrastructure and intelligent automation. I translate business requirements into functional applications, integrate complex workflows and resolve technical challenges across the software development lifecycle.
+            I build full-stack applications, backend systems and cloud solutions, turning complex requirements into reliable software. My projects span distributed payments, emergency management and intelligent automation.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -50,6 +50,7 @@ export default function Hero() {
             <a
               href="https://github.com/jecheta-rrc"
               target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-yellow-400 transition"
               aria-label="GitHub"
             >
@@ -58,6 +59,7 @@ export default function Hero() {
             <a
               href="https://www.linkedin.com/in/nkechiecheta/"
               target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-yellow-400 transition"
               aria-label="LinkedIn"
             >
@@ -73,36 +75,40 @@ export default function Hero() {
           </div>
         </div>
 
-        <article className="relative isolate overflow-hidden rounded-[2rem] border border-yellow-200/20 bg-[#131007] shadow-[0_14px_45px_-22px_#facc1533]">
-          <div
-            aria-hidden="true"
-            className="relative h-40 overflow-hidden border-b border-yellow-200/15 bg-[radial-gradient(ellipse_at_72%_35%,#634817_0%,#2e2208_45%,#141005_85%)] sm:h-52"
-          >
-            <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,#d8a94a66_1px,transparent_1px),linear-gradient(to_bottom,#d8a94a66_1px,transparent_1px)] [background-size:28px_28px]" />
-            <div className="absolute top-1/2 left-[70%] size-32 -translate-1/2 rounded-full border border-yellow-100/60 bg-yellow-400/8 shadow-[0_0_32px_#e8ab3950] sm:size-40" />
-            <div className="absolute top-1/2 left-[70%] size-52 -translate-1/2 rounded-full border border-yellow-100/30 sm:size-64" />
-            <div className="absolute top-1/2 left-[70%] size-72 -translate-1/2 rounded-full border border-yellow-100/15 sm:size-88" />
+        <article className="rounded-[2rem] border border-yellow-200/20 bg-neutral-950 p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-yellow-300">Engineering showcase</p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-white/10 p-4">
+              <p className="text-2xl font-bold text-yellow-300">4.13 / 4.5</p>
+              <p className="mt-1 text-sm text-neutral-300">Academic GPA</p>
+            </div>
+            <div className="rounded-xl border border-white/10 p-4">
+              <p className="font-semibold text-yellow-300">Canada Life Award</p>
+              <p className="mt-1 text-sm text-neutral-300">RRC Polytech · 2026</p>
+            </div>
           </div>
-          <div className="p-6 sm:p-8">
-            <p className="text-sm font-semibold text-yellow-300">Featured Engineering Project · MANFF</p>
-            <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-              {featuredProject.title}
-            </h2>
-            <p className="mt-3 text-neutral-300">
-              As a primary developer, I improved emergency report and volunteer
-              uploads, wrote and refactored TypeScript components, and authored
-              developer documentation for the application. I integrated and
-              verified Novu email notifications, added geolocation markers, and
-              demonstrated Citizens Check-In and Volunteer workflows to MANFF.
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm text-yellow-100" aria-label="Project technologies">
-              {featuredProject.tech.slice(0, 3).map((technology) => (
-                <li key={technology} className="rounded-full border border-yellow-200/20 px-3 py-1">
-                  {technology}
-                </li>
-              ))}
-            </ul>
+          <h2 className="mt-6 text-lg font-semibold">Explore featured projects</h2>
+          <div className="mt-3 space-y-3">
+            {featuredProjects.map((project) => (
+              <details key={project.title} className="group rounded-xl border border-white/10 p-4 transition-colors hover:border-yellow-300/40">
+                <summary className="cursor-pointer rounded font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-300">
+                  {project.title}
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-300">{project.description}</p>
+                <ul className="mt-3 flex flex-wrap gap-2" aria-label="Project technologies">
+                  {project.tech.slice(0, 4).map((technology) => (
+                    <li key={technology} className="rounded-full border border-yellow-200/20 px-3 py-1 text-xs text-yellow-100">{technology}</li>
+                  ))}
+                </ul>
+                <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-yellow-300">
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Live demo</a>}
+                  {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Source code</a>}
+                  <a href="#projects" className="hover:underline">Project details</a>
+                </div>
+              </details>
+            ))}
           </div>
+          <a href="#projects" className="mt-6 inline-block font-medium text-yellow-300 hover:underline">Explore all engineering projects</a>
         </article>
       </div>
     </section>
