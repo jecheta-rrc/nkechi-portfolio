@@ -17,7 +17,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-neutral-300">
-            I build full-stack applications, REST APIs and cloud-enabled solutions using React, TypeScript, Node.js and PostgreSQL. My work spans client-facing software, secure coding, automated testing and intelligent workflows. Based in Canada and open to relocation.
+            I design, develop and deliver software solutions across full-stack engineering, backend systems, cloud infrastructure and intelligent automation. I translate business requirements into functional applications, integrate complex workflows and resolve technical challenges across the software development lifecycle.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -84,7 +84,7 @@ export default function Hero() {
             <div className="absolute top-1/2 left-[70%] size-72 -translate-1/2 rounded-full border border-yellow-100/15 sm:size-88" />
           </div>
           <div className="p-6 sm:p-8">
-            <p className="text-sm font-semibold text-yellow-300">Software Developer · RRC Polytech Industry Project</p>
+            <p className="text-sm font-semibold text-yellow-300">Featured Engineering Project · MANFF</p>
             <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
               {featuredProject.title}
             </h2>
