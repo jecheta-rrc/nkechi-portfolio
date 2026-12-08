@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div>
           <p className="text-sm font-semibold tracking-[0.14em] text-yellow-300 uppercase">
-            Software developer · Winnipeg
+            Software Developer · Full-Stack · AI &amp; Automation
           </p>
 
           <h1 className="mt-5 text-[clamp(3.5rem,9vw,7rem)] leading-[0.92] tracking-[-0.065em]">
@@ -17,9 +17,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-neutral-300">
-            I build full-stack web applications with React, TypeScript, and Node.js.
-            My recent work includes emergency reporting and volunteer onboarding
-            for a First Nations client project.
+            I build full-stack applications, REST APIs and cloud-enabled solutions using React, TypeScript, Node.js and PostgreSQL. My work spans client-facing software, secure coding, automated testing and intelligent workflows. Based in Canada and open to relocation.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -93,7 +91,7 @@ export default function Hero() {
             <p className="mt-3 text-neutral-300">
               As a primary developer, I improved emergency report and volunteer
               uploads, wrote and refactored TypeScript components, and authored
-              developer documentation for the full application. I integrated and
+              developer documentation for the application. I integrated and
               verified Novu email notifications, added geolocation markers, and
               demonstrated Citizens Check-In and Volunteer workflows to MANFF.
             </p>
