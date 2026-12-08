@@ -15,7 +15,7 @@ export const projects: Project[] = [
   {
   "title": "PayGrid — Distributed Payment Engineering Sandbox",
   "description": "Event-driven payment simulation with atomic financial ledgers, duplicate-safe processing, operational monitoring and a public interactive demo.",
-  "longDescription": "PayGrid explores reliable payment processing using synthetic transactions. The backend combines a TypeScript REST API, PostgreSQL transactions, a transactional outbox and RabbitMQ publisher and consumer processes. Redis provides optional operational counters, while JWT authorization and rate limiting protect the local API.\n\nThe GitHub Actions pipeline passed automated tests and a bounded concurrent API benchmark. Prometheus instrumentation and Grafana datasource configuration support observability. The public Vercel demo runs independently in the browser; it does not connect to the private backend or process real funds. This is a portfolio engineering sandbox, not a production payment service.",
+  "longDescription": "PayGrid explores reliable payment processing using synthetic transactions. The backend combines a TypeScript REST API, PostgreSQL transactions, a transactional outbox and RabbitMQ publisher and consumer processes. Redis provides optional operational counters, while JWT authorization and rate limiting protect the local API.\n\nThree GitHub Actions workflows passed integration, resilience and dependency security checks. A bounded synthetic CI benchmark measured 292.34 requests per second, 15.17 ms median latency and 71.49 ms P95 latency, with zero duplicate violations. Prometheus instrumentation and a provisioned Grafana dashboard support observability. The public Vercel demo runs independently in the browser; it does not connect to the private backend or process real funds. This is a portfolio engineering sandbox, not a production payment service.",
   "tech": [
     "TypeScript",
     "Node.js",
@@ -36,8 +36,9 @@ export const projects: Project[] = [
     "Durable event publishing, duplicate-safe consumption, bounded retries and dead-letter handling.",
     "Double-entry ledger consistency checks and currency-separated transaction analytics.",
     "JWT role-based access, request validation and process-local rate limiting.",
-    "Automated concurrent API benchmark and database integration tests; latest pre-demo CI passed.",
-    "Interactive public browser simulation with synthetic transactions; distributed infrastructure runs separately."
+    "Verified CI benchmark: 292.34 requests/sec, 71.49 ms P95 latency and zero duplicate violations (synthetic workload).",
+    "Verified PostgreSQL and RabbitMQ outage recovery, including event processing while Redis is offline.",
+    "Interactive public browser simulation with synthetic transactions; distributed infrastructure runs locally."
   ]
 },
   {
