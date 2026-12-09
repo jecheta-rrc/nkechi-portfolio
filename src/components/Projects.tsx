@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import ProjectArchitecture from "./ProjectArchitecture";
 import { projects, type Project } from "../data/projects";
 
 export default function Projects() {
+  const reduceMotion = useReducedMotion();
   const [active, setActive] = useState<Project | null>(null);
 
   const [query, setQuery] = useState("");
@@ -127,10 +128,10 @@ export default function Projects() {
               aria-labelledby="project-dialog-title"
               aria-modal="true"
               className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto [color-scheme:dark] rounded-3xl border border-white/10 bg-black/90 p-6 md:p-8 shadow-2xl backdrop-blur-xl"
-              initial={{ y: 20, opacity: 0, scale: 0.98 }}
+              initial={reduceMotion ? false : { y: 20, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 20, opacity: 0, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 260, damping: 22 }}
+              exit={reduceMotion ? { opacity: 0 } : { y: 20, opacity: 0, scale: 0.98 }}
+              transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 22 }}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

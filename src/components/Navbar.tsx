@@ -1,15 +1,25 @@
+"use client";
+
+import { useState } from "react";
+
+const links = [["#home", "Home"], ["#experience", "Experience"], ["#skills", "Skills"], ["#projects", "Projects"], ["#playground", "Demos"], ["#github", "GitHub"], ["#about", "About"], ["#contact", "Contact"], ["/card", "Digital Card"]];
+
 export default function Navbar() {
-  const links = [["#home", "Nkechi"], ["#experience", "Experience"], ["#skills", "Skills"], ["#projects", "Projects"], ["#about", "About"], ["#contact", "Contact"]];
+  const [open, setOpen] = useState(false);
   return (
-    <div className="fixed top-5 left-1/2 z-50 w-max max-w-[calc(100%-1rem)] -translate-x-1/2">
-      <nav aria-label="Main navigation" className="rounded-full border border-white/10 bg-neutral-950/90 backdrop-blur-xl px-2 py-2 shadow-lg">
-        <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
-          {links.map(([href, label]) => (
-            <a key={href} href={href} className="rounded-full px-3 py-2 text-xs text-neutral-300 hover:bg-white/10 hover:text-white transition sm:text-sm">{label}</a>
-          ))}
-          <a href="#contact" className="hidden sm:inline rounded-full bg-yellow-400 px-4 py-2 text-sm font-medium text-black hover:bg-yellow-300 transition">Work With Me</a>
+    <header className="fixed inset-x-0 top-3 z-50 mx-auto w-[calc(100%-2rem)] max-w-6xl">
+      <nav aria-label="Main navigation" className="rounded-2xl border border-white/15 bg-neutral-950/95 p-2 shadow-lg backdrop-blur-xl" onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); document.getElementById("mobile-menu-toggle")?.focus(); } }}>
+        <div className="flex items-center justify-between px-2 lg:hidden">
+          <a href="#home" className="py-2 font-semibold text-yellow-300" onClick={() => setOpen(false)}>Nkechi Echeta</a>
+          <button id="mobile-menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="min-h-11 rounded-lg border border-neutral-700 px-4 text-sm">{open ? "Close" : "Menu"}</button>
+        </div>
+        <div id="mobile-navigation" className={open ? "grid max-h-[70dvh] gap-1 overflow-y-auto p-2 lg:hidden" : "hidden"}>
+          {links.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm text-neutral-200 hover:bg-white/10">{label}</a>)}
+        </div>
+        <div className="hidden items-center justify-center gap-1 lg:flex">
+          {links.map(([href, label]) => <a key={href} href={href} className="rounded-full px-3 py-3 text-sm text-neutral-200 hover:bg-white/10">{label}</a>)}
         </div>
       </nav>
-    </div>
+    </header>
   );
 }
