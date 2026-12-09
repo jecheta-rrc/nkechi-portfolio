@@ -20,31 +20,38 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <h2 className="text-4xl font-bold tracking-tight">Professional Experience</h2>
             <div className="mt-4 mb-8 h-1 w-16 rounded-full bg-yellow-400" />
-            <div className="grid gap-6 md:grid-cols-2">
-              <article className="rounded-2xl border border-neutral-800 p-6">
+            <div className="relative space-y-5 border-l border-yellow-300/30 pl-5 sm:pl-8">
+              <article className="relative rounded-2xl border border-neutral-800 p-6 before:absolute before:-left-[27px] before:top-8 before:size-3 before:rounded-full before:bg-yellow-400 sm:before:-left-[39px]">
                 <p className="text-sm text-yellow-300">Technology product engineering</p>
                 <h3 className="mt-2 text-2xl font-semibold">Software Developer</h3>
                 <p className="mt-1 text-neutral-300">WORKTHICS LLC</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-neutral-400">
+                <details className="mt-4 rounded-xl border border-white/10 p-3" open>
+                  <summary className="cursor-pointer font-medium text-yellow-300">Engineering contributions</summary>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-neutral-300">
                   <li>Translate business requirements into technical specifications and application features.</li>
                   <li>Contribute to application architecture, backend services, business logic and integrations.</li>
                   <li>Refine AI-powered assessment workflows and collaborate on payment integration, testing and release preparation.</li>
                   <li>Investigate defects and document technical requirements.</li>
                 </ul>
+                </details>
               </article>
-              <article className="rounded-2xl border border-neutral-800 p-6">
+              <article className="relative rounded-2xl border border-neutral-800 p-6 before:absolute before:-left-[27px] before:top-8 before:size-3 before:rounded-full before:bg-yellow-400 sm:before:-left-[39px]">
                 <p className="text-sm text-yellow-300">May – August 2026</p>
                 <h3 className="mt-2 text-2xl font-semibold">Software Developer — Industry Project</h3>
                 <p className="mt-1 text-neutral-300">MANFF · RRC Polytechnic · Winnipeg</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-neutral-400">
+                <details className="mt-4 rounded-xl border border-white/10 p-3" open>
+                  <summary className="cursor-pointer font-medium text-yellow-300">Engineering contributions</summary>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-neutral-300">
                   <li>Developed full-stack emergency management features with Next.js, TypeScript and PostgreSQL.</li>
                   <li>Integrated Novu notifications, interactive geolocation markers and document upload workflows.</li>
                   <li>Resolved defects, refactored components and authored developer documentation.</li>
                   <li>Facilitated Agile meetings and presented workflows directly to the client.</li>
                 </ul>
+                </details>
               </article>
             </div>
-            <h3 className="mt-8 text-xl font-semibold">Additional Professional Experience</h3>
+            <details className="mt-8 rounded-2xl border border-neutral-800 p-5">
+            <summary className="cursor-pointer text-xl font-semibold">Additional Professional Experience</summary>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               {[
                 ["Business Operations & Management", "Chevajo Nig Ltd", "Aug 2021 – Jan 2024"],
@@ -58,6 +65,14 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            </details>
+            <details className="mt-5 rounded-2xl border border-neutral-800 p-5">
+              <summary className="cursor-pointer text-xl font-semibold">Education & professional milestones</summary>
+              <ol className="mt-4 space-y-4 border-l border-yellow-300/30 pl-5">
+                <li><p className="text-sm text-yellow-300">August 2026</p><h4 className="font-semibold">Application Development and Delivery diploma</h4><p className="text-sm text-neutral-300">RRC Polytechnic · GPA 4.13 / 4.5</p></li>
+                <li><p className="text-sm text-yellow-300">2026</p><h4 className="font-semibold">Canada Life Award</h4><p className="text-sm text-neutral-300">Applied Computer Education</p></li>
+              </ol>
+            </details>
           </div>
         </section>
 
