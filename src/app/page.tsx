@@ -1,3 +1,4 @@
+import GitHubShowcase from "@/components/GitHubShowcase";
 import EngineeringPlayground from "@/components/EngineeringPlayground";
 import TechnicalExpertise from "@/components/TechnicalExpertise";
 import Navbar from "@/components/Navbar";
@@ -80,6 +81,7 @@ export default function Home() {
         {/* PROJECTS */}
         <Projects />
         <EngineeringPlayground />
+        <GitHubShowcase />
 
         {/* CERTIFICATIONS */}
         <section id="certifications" className="py-24 px-6">
