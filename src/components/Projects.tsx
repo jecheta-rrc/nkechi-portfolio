@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
+import ProjectArchitecture from "./ProjectArchitecture";
 import { projects, type Project } from "../data/projects";
 
 export default function Projects() {
@@ -165,6 +166,8 @@ export default function Projects() {
                   ))}
                 </div>
               </div>
+
+              <ProjectArchitecture title={active.title} />
 
               {active.caseStudy && (
                 <section className="mt-6 rounded-2xl border border-white/10 p-4">
