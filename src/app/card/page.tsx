@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const cardUrl = "https://nkechi-portfolio.vercel.app/card";
@@ -39,6 +40,7 @@ export default function DigitalCard() {
         </nav>
         <button type="button" onClick={share} className="mt-6 w-full rounded-xl border border-yellow-300/40 p-3 font-semibold text-yellow-300">Share digital card</button>
         <label className="mt-3 block text-xs text-neutral-400">Card URL<input readOnly value={cardUrl} onFocus={(event) => event.target.select()} className="mt-1 w-full rounded-lg border border-neutral-800 bg-black p-2 text-xs text-neutral-300"/></label>
+        <figure className="mt-6 text-center"><Image src="/portfolio-card-qr.svg" alt="QR code linking to the digital portfolio card" width={148} height={148} unoptimized className="mx-auto rounded-md bg-white"/><figcaption className="mt-2 text-xs text-neutral-300">Scan to open this card</figcaption><a href="/portfolio-card-qr.svg" download className="mt-2 inline-block text-sm text-yellow-300 underline">Save QR code</a></figure>
         <p role="status" className="mt-2 text-sm text-yellow-300">{status}</p>
       </article>
     </main>
