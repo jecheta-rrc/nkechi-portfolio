@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import { projects, type Project } from "../data/projects";
@@ -8,9 +8,35 @@ import { projects, type Project } from "../data/projects";
 export default function Projects() {
   const [active, setActive] = useState<Project | null>(null);
 
-  const activeIndex = useMemo(() => {
-    if (!active) return -1;
-    return projects.findIndex((p) => p.title === active.title);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const term = query.trim().toLowerCase();
+  const visible = projects.filter((project) =>
+    (filter === "all" || (filter === "demo" && project.liveUrl) || (filter === "source" && project.githubUrl)) &&
+    [project.title, project.description, project.longDescription, ...project.tech, ...project.highlights].join(" ").toLowerCase().includes(term)
+  );
+
+  useEffect(() => {
+    if (!active) return;
+    const panel = panelRef.current;
+    const trigger = triggerRef.current;
+    panel?.focus();
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]"));
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) { event.preventDefault(); return; }
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { document.removeEventListener("keydown", trap); trigger?.focus(); };
   }, [active]);
 
   // Lock scroll when modal is open
@@ -36,16 +62,36 @@ export default function Projects() {
     <section id="projects" className="py-24 px-6">
       <div className="mx-auto w-full max-w-6xl">
         <h2 className="text-4xl md:text-5xl font-extrabold text-center">
-          Projects
+          Engineering Projects
         </h2>
         <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-yellow-400" />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+        <p className="mt-4 text-center text-neutral-300">Explore software engineering projects, technical contributions and working demonstrations.</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-2 text-sm text-neutral-300">
+            Search projects or technologies
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="e.g. AWS, React, payments" className="rounded-xl border border-neutral-700 bg-neutral-950 p-3 text-white focus-visible:outline-2 focus-visible:outline-yellow-300" />
+          </label>
+          <label className="grid gap-2 text-sm text-neutral-300">
+            Project availability
+            <select value={filter} onChange={(event) => setFilter(event.target.value)} className="rounded-xl border border-neutral-700 bg-neutral-950 p-3 text-white focus-visible:outline-2 focus-visible:outline-yellow-300">
+              <option value="all">All projects</option>
+              <option value="demo">Live demonstrations</option>
+              <option value="source">Public source links</option>
+            </select>
+          </label>
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p role="status" className="text-sm text-neutral-400">{visible.length} of {projects.length} projects</p>
+          <button type="button" onClick={() => { setQuery(""); setFilter("all"); }} className="rounded-lg px-3 py-2 text-sm text-yellow-300 hover:bg-white/5">Clear filters</button>
+        </div>
+        {visible.length === 0 && <p className="mt-6 text-center text-neutral-300">No matching projects. Try another search.</p>}
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visible.map((project) => (
             <ProjectCard
               key={project.title}
               project={project}
-              onOpen={() => setActive(project)}
+              onOpen={() => { triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setActive(project); }}
             />
           ))}
         </div>
@@ -66,6 +112,7 @@ export default function Projects() {
               className="absolute inset-0 bg-black/70"
               onClick={() => setActive(null)}
               aria-label="Close project modal"
+              tabIndex={-1}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -74,6 +121,9 @@ export default function Projects() {
             {/* Panel */}
             <motion.div
               role="dialog"
+              ref={panelRef}
+              tabIndex={-1}
+              aria-labelledby="project-dialog-title"
               aria-modal="true"
               className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto [color-scheme:dark] rounded-3xl border border-white/10 bg-black/90 p-6 md:p-8 shadow-2xl backdrop-blur-xl"
               initial={{ y: 20, opacity: 0, scale: 0.98 }}
@@ -83,7 +133,7 @@ export default function Projects() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-extrabold">
+                  <h3 id="project-dialog-title" className="text-2xl md:text-3xl font-extrabold">
                     {active.title}
                   </h3>
                   <p className="mt-2 text-neutral-300">{active.description}</p>
@@ -118,7 +168,7 @@ export default function Projects() {
 
               {active.caseStudy && (
                 <section className="mt-6 rounded-2xl border border-white/10 p-4">
-                  <h4 className="font-semibold text-white">Case study · File uploads</h4>
+                  <h4 className="font-semibold text-white">Case study</h4>
                   <dl className="mt-3 space-y-3 text-sm leading-relaxed">
                     {active.caseStudy.map(({ heading, text }) => (
                       <div key={heading}>
@@ -132,7 +182,7 @@ export default function Projects() {
 
               <div className="mt-6">
                 <p className="text-sm font-semibold text-neutral-200">
-                  Highlights
+                  Engineering contributions & highlights
                 </p>
                 <ul className="mt-3 space-y-2 text-neutral-300">
                   {active.highlights.map((h) => (
