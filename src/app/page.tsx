@@ -13,7 +13,9 @@ export default function Home() {
 
       {/* Content layer */}
       <div className="relative z-10">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[1000] focus:rounded-lg focus:bg-yellow-400 focus:p-3 focus:text-black">Skip to main content</a>
         <Navbar />
+        <div id="main-content" tabIndex={-1} />
 
         {/* HERO */}
         <Hero />
