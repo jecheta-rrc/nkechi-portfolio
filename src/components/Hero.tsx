@@ -37,7 +37,7 @@ export default function Hero() {
               <a href="/card" className="inline-flex items-center justify-center rounded-full border border-yellow-300/40 px-5 py-3 text-sm font-semibold text-yellow-300 hover:bg-yellow-300/10">Digital Card</a>
 
             <a
-              href="/Nkechi-Echeta-Software-Resume%20.pdf"
+              href="/Nkechi-Echeta-Software-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-full border border-white/15 text-white hover:border-white/30 hover:bg-white/5 transition"

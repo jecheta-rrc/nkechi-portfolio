@@ -34,7 +34,7 @@ export default function DigitalCard() {
         </div>
         <nav aria-label="Professional links" className="mt-6 grid gap-3">
           <Link href="/" className="rounded-xl bg-yellow-400 p-3 text-center font-semibold text-black">Explore full portfolio</Link>
-          <a href="/Nkechi-Echeta-Software-Resume%20.pdf" className="rounded-xl border border-neutral-700 p-3 text-center">View résumé</a>
+          <a href="/Nkechi-Echeta-Software-Resume.pdf" className="rounded-xl border border-neutral-700 p-3 text-center">View résumé</a>
           <a href="https://github.com/jecheta-rrc" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-neutral-700 p-3 text-center">GitHub</a>
           <a href="https://www.linkedin.com/in/nkechiecheta/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-neutral-700 p-3 text-center">LinkedIn</a>
           <a href="mailto:nkechiecheta06@gmail.com" className="rounded-xl border border-neutral-700 p-3 text-center">Email me</a>
