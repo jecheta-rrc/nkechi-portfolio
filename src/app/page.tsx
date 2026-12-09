@@ -1,3 +1,4 @@
+import EngineeringPlayground from "@/components/EngineeringPlayground";
 import TechnicalExpertise from "@/components/TechnicalExpertise";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -63,6 +64,7 @@ export default function Home() {
         <TechnicalExpertise />
         {/* PROJECTS */}
         <Projects />
+        <EngineeringPlayground />
 
         {/* CERTIFICATIONS */}
         <section id="certifications" className="py-24 px-6">
