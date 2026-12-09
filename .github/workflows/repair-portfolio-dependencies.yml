@@ -1,0 +1,30 @@
+name: Repair portfolio dependencies
+on:
+  push:
+    branches: [upgrade/final-quality]
+    paths: ['.github/workflows/repair-portfolio-dependencies.yml']
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --save-exact next@16.5.1
+          npm install -D --save-exact eslint-config-next@16.5.1
+          npm audit fix || true
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build
+      - name: Commit validated dependency changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git diff --cached --quiet || git commit -m "Update validated portfolio dependencies"
+          git push origin HEAD:upgrade/final-quality

@@ -13,8 +13,11 @@ const headingFont = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nkechi-portfolio.vercel.app"),
   title: "Nkechi Echeta | Software Developer",
-  description: "Software Developer focused on building secure and scalable cloud-driven systems.",
+  description: "Software developer portfolio featuring full-stack applications, backend engineering, cloud infrastructure and AI solutions.",
+  openGraph: { title: "Nkechi Echeta | Software Developer", description: "Explore engineering projects, architecture, live demos and professional experience.", type: "website", siteName: "Nkechi Echeta Portfolio" },
+  twitter: { card: "summary", title: "Nkechi Echeta | Software Developer", description: "Engineering projects, live demos and professional experience." },
 };
 
 export default function RootLayout({
