@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 const cardUrl = "https://nkechi-portfolio.vercel.app/card";
@@ -32,7 +33,7 @@ export default function DigitalCard() {
           <div className="rounded-xl border border-neutral-800 p-3"><p className="font-bold text-yellow-300">Canada Life Award</p><p className="text-xs text-neutral-300">2026</p></div>
         </div>
         <nav aria-label="Professional links" className="mt-6 grid gap-3">
-          <a href="/" className="rounded-xl bg-yellow-400 p-3 text-center font-semibold text-black">Explore full portfolio</a>
+          <Link href="/" className="rounded-xl bg-yellow-400 p-3 text-center font-semibold text-black">Explore full portfolio</Link>
           <a href="/Nkechi-Echeta-Resume.pdf" className="rounded-xl border border-neutral-700 p-3 text-center">View résumé</a>
           <a href="https://github.com/jecheta-rrc" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-neutral-700 p-3 text-center">GitHub (new tab)</a>
           <a href="https://www.linkedin.com/in/nkechiecheta/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-neutral-700 p-3 text-center">LinkedIn (new tab)</a>
