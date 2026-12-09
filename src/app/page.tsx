@@ -1,3 +1,4 @@
+import TechnicalExpertise from "@/components/TechnicalExpertise";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
@@ -59,114 +60,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="scroll-mt-28 px-6 py-16">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Technical Expertise</h2>
-            <div className="mt-4 h-1 w-16 rounded-full bg-yellow-400" />
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-  [
-    "Programming Languages",
-    "TypeScript, JavaScript, Python, SQL, T-SQL, HTML5, CSS3"
-  ],
-  [
-    "Frontend Engineering",
-    "React, Next.js, Vite, Tailwind CSS, DaisyUI, Material UI, responsive design"
-  ],
-  [
-    "Backend & APIs",
-    "Node.js, Express, REST APIs, CRUD, Joi, node-cron, middleware, centralized error handling"
-  ],
-  [
-    "Databases & Data Modelling",
-    "PostgreSQL, MySQL, MongoDB, DynamoDB, Firebase, Firestore, Supabase, Prisma ORM"
-  ],
-  [
-    "Identity & Access",
-    "Firebase Authentication, Firebase Admin SDK, Clerk, JWT, role-based access control, protected routes"
-  ],
-  [
-    "Cloud Platforms",
-    "AWS, Lambda, API Gateway, S3, EC2, DynamoDB, AWS SAM, Microsoft Azure, Google Cloud Platform, serverless architecture, API authorizers"
-  ],
-  [
-    "Distributed Architecture",
-    "Microservices, distributed systems, event-driven architecture, idempotent processing, RabbitMQ, Redis"
-  ],
-  [
-    "Reliability & Operations",
-    "Application monitoring, observability, Prometheus, Grafana, production incident management, on-call support, SLAs, data reconciliation"
-  ],
-  [
-    "Product Engineering",
-    "Requirements analysis, technical specifications, stakeholder collaboration"
-  ],
-  [
-    "DevOps & Delivery",
-    "Docker, Kubernetes, GitHub Actions, CI/CD, Vercel, Git, infrastructure automation"
-  ],
-  [
-    "Software Testing",
-    "Jest, Supertest, Postman, automated API testing, integration testing, debugging, Arrange-Act-Assert"
-  ],
-  [
-    "Application Security",
-    "OWASP ZAP, OWASP Dependency-Check, Bandit, AppScan CodeSweep, Super Linter, vulnerability assessment"
-  ],
-  [
-    "AI & Automation",
-    "OpenAI, n8n, generative AI, LLM workflows, AI agents, chatbots, document summarization"
-  ],
-  [
-    "Machine Learning",
-    "scikit-learn, logistic regression, linear regression, moving averages, classification, forecasting, model evaluation"
-  ],
-  [
-    "Data Engineering & Analytics",
-    "Microsoft Fabric, OneLake, Data Factory, Lakehouse, Fabric Warehouse, PySpark, Power BI, Power Query, DAX"
-  ],
-  [
-    "Data Science Tools",
-    "Google Colab, Orange Data Mining, CSV processing, data validation"
-  ],
-  [
-    "Desktop Development",
-    "PySide6, PyInstaller, Inno Setup"
-  ],
-  [
-    "Software Design",
-    "Object-oriented programming, Observer pattern, Strategy pattern, modular architecture, serverless systems"
-  ],
-  [
-    "Systems & Infrastructure",
-    "Linux, Ubuntu, Windows, Nextcloud AIO, BorgBackup, S3 external storage, networking fundamentals"
-  ],
-  [
-    "Third-Party Integrations",
-    "Novu, Stripe, PayPal, Paystack, geolocation workflows"
-  ],
-  [
-    "Technical Documentation",
-    "Swagger, OpenAPI, TSDoc, Sphinx, developer setup guides, technical specifications"
-  ],
-  [
-    "Engineering Collaboration",
-    "GitHub, Jira, Confluence, Agile, Scrum, SDLC, code reviews, sprint planning, retrospectives"
-  ],
-  [
-    "Development Tools",
-    "Visual Studio Code, Git, GitHub, Postman"
-  ]
-].map(([title, skills]) => (
-                <div key={title} className="rounded-2xl border border-neutral-800 p-5">
-                  <h3 className="font-semibold text-yellow-300">{title}</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">{skills.split(", ").map((skill) => <li key={skill} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-neutral-300">{skill}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-            <a href="#projects" className="mt-8 inline-block text-yellow-300 hover:underline">Explore engineering projects</a>
-          </div>
-        </section>
+        <TechnicalExpertise />
         {/* PROJECTS */}
         <Projects />
 
