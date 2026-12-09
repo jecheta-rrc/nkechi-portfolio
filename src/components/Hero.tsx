@@ -34,6 +34,7 @@ export default function Hero() {
             >
               Contact Me
             </a>
+              <a href="/card" className="inline-flex items-center justify-center rounded-full border border-yellow-300/40 px-5 py-3 text-sm font-semibold text-yellow-300 hover:bg-yellow-300/10">Digital Card</a>
 
             <a
               href="/Nkechi-Echeta-Resume.pdf"
