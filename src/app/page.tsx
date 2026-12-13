@@ -89,7 +89,7 @@ export default function Home() {
         <section id="certifications" className="py-24 px-6">
           <div className="mx-auto w-full max-w-5xl">
            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-              Awards &amp; Professional Development
+              Credentials, Awards &amp; Professional Development
                <div className="w-16 h-1 bg-yellow-400 mt-4 mb-10 rounded-full" />
             </h2>
 
@@ -103,7 +103,8 @@ export default function Home() {
               </div>
 
               <div className="p-6 rounded-2xl border border-neutral-800 hover:border-yellow-400 transition">
-                <h3 className="text-xl font-semibold mb-2">AWS Academy Cloud Foundations</h3>
+                <h3 className="text-xl font-semibold mb-2">AWS Academy Graduate – Cloud Foundations</h3>
+                <p className="mb-2 text-sm text-yellow-300">Amazon Web Services · Training badge</p>
                 <p className="text-neutral-400 text-lg leading-relaxed max-w-3xl">
                     Completed foundational cloud training covering AWS core services,
                     security, architecture, and deployment principles.
@@ -111,7 +112,8 @@ export default function Home() {
               </div>
 
               <div className="p-6 rounded-2xl border border-neutral-800 hover:border-yellow-500 transition">
-                  <h3 className="text-xl font-semibold mb-2">Introduction to MongoDB </h3>
+                  <h3 className="text-xl font-semibold mb-2">Introduction to MongoDB</h3>
+                  <p className="mb-2 text-sm text-yellow-300">MongoDB · Certificate of completion · April 24, 2025</p>
                   <p className="text-neutral-400 text-lg leading-relaxed max-w-3xl">
                     Gained practical knowledge of NoSQL data modeling, CRUD operations,
                     indexing, and performance optimization.
@@ -168,8 +170,8 @@ export default function Home() {
               <p className="mt-2 text-neutral-400">Volunteer</p>
             </div>
             <div className="mt-4 p-6 rounded-2xl border border-neutral-800">
-              <h3 className="text-xl font-semibold">DevFest Winnipeg · 2026</h3>
-              <p className="mt-2 text-neutral-400">Event volunteer and developer community participant</p>
+              <h3 className="text-xl font-semibold">Google Developer Groups (GDG) – DevFest Winnipeg</h3>
+              <p className="mt-2 text-neutral-400">December 2026 · Event volunteer and developer community participant</p>
             </div>
           </div>
         </section>
